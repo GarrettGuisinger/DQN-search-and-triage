@@ -1,0 +1,11 @@
+
+# Ignore everything
+*
+
+# Keep the .gitignore itself
+!.gitignore
+
+# Keep these files
+!stage2.pth
+!training.ipynb
+!README.md
