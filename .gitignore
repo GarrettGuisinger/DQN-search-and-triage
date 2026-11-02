@@ -6,6 +6,8 @@
 !.gitignore
 
 # Keep these files
+!stage1.pth
 !stage2.pth
+!stage3.pth
 !training.ipynb
 !README.md
