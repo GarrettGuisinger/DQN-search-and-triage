@@ -1,8 +1,7 @@
 # DQN-search-and-triage
 UAV Search and Triage System utilizing a Deep Q Network to optimize search patterns.
 
-
-CURRENT DEVELOPMENT NOTES:
+# 11/8/2026
 Best run is h256x_stage3.pth, parameters are 
 
 REWARDS = RewardConfig(identify=25, confidence_gain=5, new_cell=0.50, triage_step=0.3,
@@ -24,3 +23,20 @@ init.load_state_dict(sd)
 net3x, ret3x, loss3x = train_dqn(num_episodes=100000, walls=True, skip=3, init_net=init,
                                  epsilon_start=0.5, epsilon_decay_steps=5_250_000,
                                  save_path="h256x_stage3.pth")
+
+# 11/9/2026
+Added anti collision "shield" feature + turn limiter which runs during training and evaluation. Best model is h256_lidar_stage3.pth. with parameters: 
+
+REWARDS = RewardConfig(identify=25, confidence_gain=5, new_cell=0.5, triage_step=0.3,
+                       triage_complete=20, all_triaged_bonus=30, revisit_penalty=0.15,
+                       no_new_cell_penalty=0.15, outside_penalty=2.5, collision=250, time_step=0.01,
+                       dwell_penalty=5, dwell_grace=6, dwell_max=30, visit_penalty=2, visit_shape="linear", visit_max=10.0)
+
+# ---- continue from your best model (already 288 inputs), with the lidar shield on ----
+init = QNetwork(STATE_DIM, ACTION_DIM, hidden_dim=HIDDEN).to(device)
+init.load_state_dict(torch.load("h256x_stage3.pth", map_location=device))
+
+net_s, ret_s, loss_s = train_dqn(num_episodes=80000, walls=True, skip=3, init_net=init,
+                                 epsilon_start=0.45, epsilon_decay_steps=7_000_000,
+                                 save_path="h256_lidar_stage3.pth")
+
