@@ -14,3 +14,5 @@
 !h256_stage3.pth
 !h256x_stage3.pth
 !h256_lidar_stage3.pth
+!h256_lidar_stage3_log.pth
+!h256_lidar_stage3_log.csv
