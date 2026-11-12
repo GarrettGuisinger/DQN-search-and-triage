@@ -1,0 +1,12 @@
+tile  1: crashes 0, sweep finished 100.0%, complete after 2646 s, 80% coverage after 1423 s (99.9% reach it), final coverage 0.998, identified 1.00, triaged 1.00
+tile  2: crashes 0, sweep finished 100.0%, complete after 1534 s, 80% coverage after 848 s (99.8% reach it), final coverage 0.996, identified 1.00, triaged 0.99 
+tile  3: crashes 0, sweep finished 100.0%, complete after 1079 s, 80% coverage after 620 s (99.1% reach it), final coverage 0.989, identified 0.99, triaged 0.98 
+tile  4: crashes 0, sweep finished 100.0%, complete after 856 s, 80% coverage after 512 s (98.7% reach it), final coverage 0.979, identified 0.97, triaged 0.96 
+tile  5: crashes 1, sweep finished 99.9%, complete after 694 s, 80% coverage after 446 s (96.4% reach it), final coverage 0.959, identified 0.94, triaged 0.92 
+tile  6: crashes 0, sweep finished 100.0%, complete after 594 s, 80% coverage after 408 s (94.3% reach it), final coverage 0.934, identified 0.91, triaged 0.88 
+tile  7: crashes 0, sweep finished 100.0%, complete after 490 s, 80% coverage after 378 s (85.4% reach it), final coverage 0.879, identified 0.84, triaged 0.81 
+tile  8: crashes 0, sweep finished 100.0%, complete after 395 s, 80% coverage after 355 s (69.3% reach it), final coverage 0.801, identified 0.75, triaged 0.71 
+tile  9: crashes 0, sweep finished 100.0%, complete after 375 s, 80% coverage after 364 s (63.2% reach it), final coverage 0.770, identified 0.71, triaged 0.67 
+tile 10: crashes 0, sweep finished 100.0%, complete after 284 s, 80% coverage after 345 s (24.9% reach it), final coverage 0.663, identified 0.61, triaged 0.55 
+tile 11: crashes 0, sweep finished 100.0%, complete after 268 s, 80% coverage after 343 s (21.8% reach it), final coverage 0.638, identified 0.58, triaged 0.53 
+tile 12: crashes 0, sweep finished 100.0%, complete after 254 s, 80% coverage after 347 s (12.7% reach it), final coverage 0.605, identified 0.54, triaged 0.49 

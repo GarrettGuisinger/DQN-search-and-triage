@@ -16,3 +16,9 @@
 !h256_lidar_stage3.pth
 !h256_lidar_stage3_log.pth
 !h256_lidar_stage3_log.csv
+!BA_Star_Data
+!bastar_numerical_analysis.txt
+!bastar_paths_tiles_1_4.png
+!bastar_paths_tiles_5_8.png
+!bastar_paths_tiles_9_12.png
+!bastar_summary.png
