@@ -1,34 +1,30 @@
 # Aerial Autonomy Stack (AAS) Setup Guide
 
-Setup notes for running 
-[JacopoPan/aerial-autonomy-stack](https://github.com/JacopoPan/aerial-autonomy-stack)
-on Windows via WSL2 with NVIDIA GPU
-Requires an NVIDIA GPU for Gazebo rendering and perception models.
+Setup for [JacopoPan/aerial-autonomy-stack](https://github.com/JacopoPan/aerial-autonomy-stack) on Windows via WSL2 with NVIDIA GPU passthrough.
 
-# 1. Create a dedicated WSL2 distro
+## Prerequisites
 
-Keep AAS on its own distro rather than reusing an existing WSL setup — it
-guarantees the exact Ubuntu version AAS expects, avoids dependency conflicts
-with anything else you have in WSL, and is easy to delete and redo if setup
-goes wrong.
+- Windows 11 (or Windows 10 2004+), NVIDIA GPU
+- NVIDIA driver installed on the **Windows host** (not WSL): nvidia.com/drivers
+- 40GB+ free disk space
+- ~45 min for the first build
+
+## 1. Create a WSL2 distro
 
 ```powershell
 wsl --install Ubuntu-24.04
 ```
 
-If your `C:` drive is low on space (20GB+ free recommended), install it on
-another drive instead:
+First boot asks for a username/password — that becomes your `sudo` password.
+
+- WSL2 not set up yet? `wsl --install`, reboot, retry.
+- Low on `C:` space? Add `--location D:\WSL\Ubuntu-24.04`.
+
+## 2. Tune resource limits
 
 ```powershell
-wsl --install Ubuntu-24.04 --location D:\WSL\Ubuntu-24.04
+notepad $env:UserProfile\.wslconfig
 ```
-
-# 2. Tune resource limits 
-
-Edit or create `%UserProfile%\.wslconfig`. As a starting point, allocate
-roughly half your system RAM and most of your CPU cores, leaving headroom for
-Windows itself — adjust to fit your machine:
-
 ```ini
 [wsl2]
 memory=16GB
@@ -36,15 +32,7 @@ processors=6
 swap=8GB
 localhostForwarding=true
 ```
-
-If your main drive is tight on space, you can point the swap file at another
-drive instead:
-
-```ini
-swapfile=D:\WSL\wsl-swap.vhdx
-```
-
-Restart WSL for the config to take effect, then start back up:
+Adjust to your machine (roughly half your RAM, most cores). Low on space? Add `swapfile=D:\WSL\wsl-swap.vhdx`.
 
 ```powershell
 wsl --shutdown
@@ -52,18 +40,21 @@ wsl -d Ubuntu-24.04
 cd ~
 ```
 
-# 3. Verify WSLg (GUI) and GPU passthrough
-
-Inside the distro:
+## 3. Verify GUI + GPU
 
 ```bash
-sudo apt update && sudo apt install -y x11-apps
-xclock          # confirms GUI forwarding works — a clock window should appear
-nvidia-smi      # confirms GPU passthrough — no driver install needed inside WSL,
-                # it uses the Windows host's NVIDIA driver
+sudo apt update && sudo apt install -y git xterm xfonts-base wget unzip x11-apps
+xclock
+xterm
+nvidia-smi
 ```
 
-# 4. Install Docker Engine natively
+Prompt not showing `~`? Run `cd ~` — some WSL terminal profiles default elsewhere.
+
+- `xclock`/`xterm` show no window → need Windows 11 (or updated Windows 10) for WSLg.
+- `nvidia-smi` fails → update the NVIDIA driver on the Windows host, or run `wsl --update` from PowerShell.
+
+## 4. Install Docker Engine
 
 ```bash
 sudo apt-get update
@@ -78,9 +69,9 @@ sudo usermod -aG docker $USER
 sudo service docker start
 ```
 
-# 5. Install the NVIDIA Container Toolkit
+Run `newgrp docker` (or reopen the WSL window), then verify: `docker run hello-world`
 
-Needed so Docker containers can see the GPU.
+## 5. Install NVIDIA Container Toolkit
 
 ```bash
 curl -fsSL https://nvidia.github.io/libnvidia-container/gpgkey | sudo gpg --dearmor -o /usr/share/keyrings/nvidia-container-toolkit-keyring.gpg
@@ -91,143 +82,92 @@ sudo nvidia-ctk runtime configure --runtime=docker
 sudo service docker restart
 ```
 
-Verify:
+Verify: `docker run --rm --gpus all nvidia/cuda:12.2.0-base-ubuntu22.04 nvidia-smi`
+
+## 6. Clone AAS
 
 ```bash
-docker run --rm --gpus all nvidia/cuda:12.2.0-base-ubuntu22.04 nvidia-smi
-```
-
-# 6. Clone AAS and validate the environment
-
-```bash
+cd ~
 git clone https://github.com/JacopoPan/aerial-autonomy-stack.git
-cd aerial-autonomy-stack
-bash start_here/check_requirements.sh
+cd ~/aerial-autonomy-stack/start_here/
+./tests/check_requirements.sh
 ```
 
-All checks should report PASS.
+All checks should PASS.
 
-# 7. Build and run the simulation
+## 7. Build (one-time, ~45 min)
 
 ```bash
-bash start_here/sim_run.sh
+cd ~/aerial-autonomy-stack/start_here/
+./sim_build.sh
 ```
 
-This launches three tmux-based containers:
-**Simulation** (Gazebo + PX4 SITL
-windows), 
-**Ground**, and 
-**QUAD1** (per-drone aircraft interface). Each
-container has multiple tmux windows (`Ctrl+b w` to list/switch).
+Stalls? `Ctrl+C` and re-run — cached layers persist.
 
-# 8. Bugfix!
-
-There's an error related to multiple package versions in use with the simulator
-
-In order to temporarily patch it on sim start up, find the Simulation terminal, hit ctrl+b w to
-view all tabs, and select the px4_sitl tab using arrow keys and enter
-in this tab, run
+Faster: pull pre-built images instead:
 ```bash
-export LD_LIBRARY_PATH=/usr/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH
+for name in aircraft ground simulation; do
+  docker pull ghcr.io/jacopopan/${name}-image:latest
+  docker tag ghcr.io/jacopopan/${name}-image:latest ${name}-image:latest
+done
 ```
-then press up arrow to pull up the px4 launch command that ran just before the export, and run it again
 
+## 8. Run the simulation
 
-here is claude's analysis of the issue and any further instructions, but the export and rerun fix it for now.
-#############################################################################
-Symptom: the `px4_sitl_<N>` window in the Simulation container hangs on
-`Timed out waiting for Gazebo world` / `Startup script returned with return
-value: 256`, even though Gazebo itself is running fine and its topics are
-discoverable via `gz topic -l`.
+```bash
+cd ~/aerial-autonomy-stack/start_here/
+NUM_QUADS=1 WORLD=swiss_town RTF=3 PLOT=true ./sim_run.sh
+# AUTOPILOT=px4|ardupilot|betaflight  HEADLESS=true
+# NUM_VTOLS/NUM_TAILS=0,1,...  WORLD=apple_orchard|shibuya_crossing|swiss_town|waterworld|crematoria|impalpable_greyness  RTF=0,1,2,...
+```
 
-**Root cause:** the container has two different builds of
-`libgz-transport13` installed:
+Opens 3 windows: **Simulation**, **Ground**, **QUAD1**. Don't close them.
 
-- System/apt package (`libgz-transport13`): version **13.7.0**, used by
-  `gz sim` and the `gz` CLI tools.
-- ROS2 Jazzy vendor package (`ros-jazzy-gz-transport-vendor`): version
-  **13.6.0**, at `/opt/ros/jazzy/opt/gz_transport_vendor/lib/`.
+## 9. Bugfix
 
-Both share the same SONAME (`libgz-transport13.so.13`), so the dynamic
-linker treats them as interchangeable, but the minor-version skew breaks
-the Gazebo Transport discovery handshake between PX4 and `gz sim`. The
-`px4_sitl_<N>` shell inherits a `LD_LIBRARY_PATH` that prioritizes the ROS2
-vendor path (needed by other panes running `ros2 run ...`), so PX4's
-dynamic linker resolves to the wrong (older) copy.
+In the Simulation window, `Ctrl+b w` → `px4_sitl` tab:
 
-**Fix:** in the `px4_sitl_<N>` tmux window, before the PX4 launch command
-runs, force the system library path first using:
 ```bash
 export LD_LIBRARY_PATH=/usr/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH
 ```
-Verify it resolves correctly:
+
+Press ↑ to recall the px4 launch command, run it again.
+
+<details>
+<summary>Why (click to expand)</summary>
+
+PX4 links against the ROS2 Jazzy vendor copy of `libgz-transport13`
+(13.6.0) instead of the system copy (13.7.0) that `gz sim` uses. Same
+SONAME, different minor version — breaks Gazebo's discovery handshake, so
+PX4 hangs on "waiting for Gazebo world." The export forces the correct
+library first.
+
+Verify: `ldd /aas/github_apps/PX4-Autopilot/build/px4_sitl_default/bin/px4 | grep -i transport` should show `/usr/lib/x86_64-linux-gnu/...`.
+
+Expected after the fix: `Gazebo world is ready`, plus two harmless
+warnings (`ekf2 missing data` clears in seconds; `No connection to the
+GCS` is unrelated to the ROS2 control path).
+
+</details>
+
+## 10. Daily startup
 
 ```bash
-ldd /aas/github_apps/PX4-Autopilot/build/px4_sitl_default/bin/px4 | grep -i transport
-# should show /usr/lib/x86_64-linux-gnu/libgz-transport13.so.13
+sudo service docker start
+cd ~/aerial-autonomy-stack/start_here/
+NUM_QUADS=1 WORLD=swiss_town RTF=3 PLOT=true ./sim_run.sh
 ```
 
-Then run the PX4 launch command as normal in that same shell. This only
-persists for the current shell — it needs to be re-exported if that window
-restarts.
+Apply step 9's fix if `px4_sitl` times out.
 
-Once fixed, PX4 should report `Gazebo world is ready` and connect
-successfully. Two `Preflight Fail` warnings are expected and not errors:
-
-- `ekf2 missing data` — clears after a few seconds once sensor data streams.
-- `No connection to the GCS` — refers to a MAVLink ground-control-station
-  link (e.g. QGroundControl); unrelated to the ROS2 action interface.
-#############################################################################
-
-
-
-
-# 9. Startup
-
-1. Open a WSL terminal (Windows Terminal "Ubuntu-24.04" profile, or `wsl -d Ubuntu-24.04`).
-2. Start Docker — WSL doesn't auto-start it without systemd:
-   ```bash
-   sudo service docker start
-   ```
-3. Launch the simulation (one command starts the Simulation, Ground, and
-   aircraft/QUAD containers, each with its own tmux session already running):
-   ```bash
-   cd aerial-autonomy-stack/start_here/
-   NUM_QUADS=1 WORLD=swiss_town RTF=3 PLOT=true ./sim_run.sh
-
-
-   # Other options: AUTOPILOT=px4|ardupilot|betaflight, HEADLESS=true,
-   # NUM_VTOLS/NUM_TAILS=0,1,..., WORLD=apple_orchard|shibuya_crossing|
-   # swiss_town|waterworld|crematoria|impalpable_greyness, RTF=0,1,2,...
-   ```
-
-4. If the `px4_sitl_<N>` window hits the Gazebo timeout, apply the fix from
-   step 8 above in that window before/with the PX4 launch command.
-
-5. To send controls to the drone, use the QUAD 1 terminal, ctrl+b w to the ap_interface
-and send commands like 
-
+Fly (QUAD1 window → `Ctrl+b w` → `ap_interface`):
 ```bash
 ros2 action send_goal /Drone1/takeoff_action autopilot_interface_msgs/action/Takeoff '{takeoff_altitude: 30.0}'
-```
-
-```bash
 ros2 action send_goal /Drone1/land_action autopilot_interface_msgs/action/Land '{landing_altitude: 0.0}'
 ```
 
-To shut everything down:
-hit any key in the terminal you started the sim with to shut down gracefully.
-
-
+Shut down: hit any key in the sim-launch terminal, or:
 ```bash
-tmux kill-server && pkill -f gz     # run in each container terminal, or:
-docker ps -q | xargs -r docker stop # from the WSL host shell
+tmux kill-server && pkill -f gz
+docker ps -q | xargs -r docker stop
 ```
-
-## Notes
-
-- Steps 4 and 5 are the standard official Docker Engine / NVIDIA Container
-  Toolkit install sequences, matching what AAS's own
-  `start_here/docs/REQUIREMENTS_WSL.md` documents.
-- This stack requires an NVIDIA GPU with passthrough configured as above;
-  there is currently no CPU-only path that was tested.
