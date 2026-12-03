@@ -1,0 +1,14 @@
+DQN (h256_triage_action_stage3) vs BA* tile=6, fake/no-Gazebo stand-in, 10 layouts/size (['hood', 'downtown'] x seeds [0, 1, 2, 3, 4]), 500 s/run
+
+-- 40 m x 40 m --
+  dqn    : mean people  9.00, final coverage 0.899, final identified  7.50 ( 83.3%), final triaged  7.40 ( 82.2%)
+  bastar : mean people  9.00, final coverage 0.843, final identified  7.70 ( 85.6%), final triaged  7.40 ( 82.2%)
+
+-- 60 m x 60 m --
+  dqn    : mean people  9.00, final coverage 0.817, final identified  6.80 ( 75.6%), final triaged  6.50 ( 72.2%)
+  bastar : mean people  9.00, final coverage 0.600, final identified  6.30 ( 70.0%), final triaged  6.00 ( 66.7%)
+
+-- 80 m x 80 m --
+  dqn    : mean people  9.00, final coverage 0.627, final identified  4.70 ( 52.2%), final triaged  4.70 ( 52.2%)
+  bastar : mean people  9.00, final coverage 0.452, final identified  3.90 ( 43.3%), final triaged  3.80 ( 42.2%)
+

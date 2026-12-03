@@ -1,0 +1,14 @@
+DQN (h256_triage_action_stage3) vs BA* tile=6, REAL Gazebo, headless, 500 s/run -- PARTIAL/incremental, updated after every run
+
+-- 40 m x 40 m --
+  dqn    : n=10, mean people  9.00, final coverage 0.923, final identified  8.50, final triaged  7.90
+  bastar : n=10, mean people  9.00, final coverage 0.711, final identified  6.80, final triaged  6.50
+
+-- 60 m x 60 m --
+  dqn    : n=10, mean people  9.00, final coverage 0.786, final identified  7.80, final triaged  7.40
+  bastar : n=10, mean people  9.00, final coverage 0.526, final identified  5.80, final triaged  4.90
+
+-- 80 m x 80 m --
+  dqn    : n=10, mean people  9.00, final coverage 0.583, final identified  5.50, final triaged  5.40
+  bastar : n=10, mean people  9.00, final coverage 0.403, final identified  3.10, final triaged  2.90
+

@@ -25,3 +25,15 @@
 !compare_sizes_curves.png
 !h256_triage_action_stage3.pth
 !docs/
+!aas_compare/
+!aas_compare/run_experiment_gazebo.py
+!aas_compare/run_experiment.py
+!aas_compare/compare_sizes_curves_gazebo.png
+!aas_compare/compare_sizes_curves_fakeaas.png
+!aas_compare/compare_sizes_summary_gazebo.txt
+!aas_compare/compare_sizes_summary.txt
+!aas_compare/gazebo_results/
+!aas_compare/gazebo_results/results.npz
+!aas_compare/gazebo_results/summary.txt
+!aas_compare/gazebo_results/raw/
+!aas_compare/gazebo_results/raw/**

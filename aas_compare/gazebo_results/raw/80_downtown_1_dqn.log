@@ -1,0 +1,172 @@
+Setting up Docker Network: aas-sim-network-inst0...
+Network 'aas-sim-network-inst0' created on subnet 10.42.0.0/16
+Creating Simulation Container (simulation-container-inst0)...
+Connecting simulation-container-inst0 to aas-sim-network-inst0...
+Creating Aircraft Container aircraft-container-inst0_1...
+Connecting aircraft-container-inst0_1 to aas-sim-network-inst0...
+Docker setup complete. All containers are running and connected.
+Restarting all containers in parallel...
+ZeroMQ socket connected via IPC: /tmp/aas_zmq_sockets/bridge_inst0.ipc
+start arena pose (0.8, 40.6) yaw 1 deg | area 80 m | view oracle
+[  1] CCW    xy=(  0.8, 40.6) z= 3.4 yaw=    40 lidar=(3.5,3.5) id=0 triaged=0 cov=0.02 left=497s
+[  2] FWD    xy=(  2.5, 42.5) z= 3.4 yaw=    47 lidar=(3.5,3.5) id=0 triaged=0 cov=0.02 left=494s
+[  3] FWD    xy=(  4.7, 44.6) z= 3.5 yaw=    46 lidar=(3.5,3.5) id=0 triaged=0 cov=0.03 left=491s
+[  4] FWD    xy=(  6.9, 46.7) z= 3.5 yaw=    46 lidar=(3.5,3.5) id=0 triaged=0 cov=0.04 left=488s
+[  5] FWD    xy=(  8.9, 48.8) z= 3.5 yaw=    46 lidar=(3.5,3.5) id=0 triaged=0 cov=0.05 left=485s
+[  6] FWD    xy=( 10.9, 50.9) z= 3.5 yaw=    46 lidar=(3.5,3.5) id=0 triaged=0 cov=0.05 left=482s
+[  7] FWD    xy=( 13.1, 53.0) z= 3.6 yaw=    46 lidar=(3.5,3.5) id=0 triaged=0 cov=0.06 left=479s
+[  8] FWD    xy=( 15.2, 55.1) z= 3.6 yaw=    46 lidar=(3.5,3.5) id=1 triaged=0 cov=0.07 left=476s
+[  9] TRIAGE xy=( 21.3, 56.4) z= 3.1 yaw=   -39 lidar=(3.5,3.5) id=1 triaged=1 cov=0.09 left=462s
+[ 10] FWD    xy=( 22.9, 54.8) z= 3.2 yaw=   -44 lidar=(3.5,3.5) id=1 triaged=1 cov=0.09 left=459s
+[ 11] FWD    xy=( 25.0, 52.8) z= 3.1 yaw=   -45 lidar=(3.5,3.5) id=1 triaged=1 cov=0.10 left=456s
+[ 12] FWD    xy=( 27.2, 50.7) z= 3.3 yaw=   -45 lidar=(3.5,3.5) id=1 triaged=1 cov=0.11 left=453s
+[ 13] FWD    xy=( 29.5, 48.6) z= 3.4 yaw=   -45 lidar=(3.5,3.5) id=1 triaged=1 cov=0.11 left=450s
+[ 14] FWD    xy=( 31.7, 46.5) z= 3.4 yaw=   -45 lidar=(3.5,3.5) id=1 triaged=1 cov=0.12 left=447s
+[ 15] FWD    xy=( 33.9, 44.5) z= 3.6 yaw=   -45 lidar=(3.5,3.5) id=1 triaged=1 cov=0.13 left=444s
+[ 16] FWD    xy=( 36.1, 42.4) z= 3.7 yaw=   -45 lidar=(3.5,3.5) id=1 triaged=1 cov=0.13 left=441s
+[ 17] FWD    xy=( 38.2, 40.4) z= 3.7 yaw=   -45 lidar=(3.5,3.5) id=2 triaged=1 cov=0.14 left=438s
+[ 18] FWD    xy=( 40.4, 38.3) z= 3.7 yaw=   -45 lidar=(3.5,3.5) id=2 triaged=1 cov=0.15 left=435s
+[ 19] FWD    xy=( 42.6, 36.1) z= 3.6 yaw=   -45 lidar=(3.5,3.5) id=2 triaged=1 cov=0.16 left=432s
+[ 20] TRIAGE xy=( 43.0, 35.7) z= 3.6 yaw=   -84 lidar=(3.5,3.5) id=2 triaged=2 cov=0.16 left=429s
+[ 21] CCW    xy=( 43.0, 35.8) z= 3.5 yaw=   -50 lidar=(3.5,3.5) id=2 triaged=2 cov=0.16 left=426s
+[ 22] FWD    xy=( 44.6, 34.3) z= 3.5 yaw=   -44 lidar=(3.5,3.5) id=2 triaged=2 cov=0.16 left=423s
+[ 23] FWD    xy=( 46.8, 32.3) z= 3.4 yaw=   -44 lidar=(3.5,3.5) id=2 triaged=2 cov=0.17 left=420s
+[ 24] FWD    xy=( 49.0, 30.1) z= 3.3 yaw=   -44 lidar=(3.5,3.5) id=2 triaged=2 cov=0.18 left=417s
+[ 25] FWD    xy=( 51.2, 28.1) z= 3.2 yaw=   -45 lidar=(3.5,3.5) id=2 triaged=2 cov=0.19 left=414s
+[ 26] FWD    xy=( 53.3, 25.9) z= 3.2 yaw=   -45 lidar=(3.5,3.5) id=2 triaged=2 cov=0.19 left=411s
+[ 27] FWD    xy=( 55.5, 23.9) z= 3.1 yaw=   -45 lidar=(3.5,3.5) id=2 triaged=2 cov=0.20 left=408s
+[ 28] FWD    xy=( 57.7, 21.8) z= 3.1 yaw=   -45 lidar=(3.5,3.5) id=2 triaged=2 cov=0.21 left=405s
+[ 29] FWD    xy=( 59.9, 19.7) z= 3.1 yaw=   -45 lidar=(3.5,3.5) id=2 triaged=2 cov=0.21 left=402s
+[ 30] CCW    xy=( 60.4, 19.2) z= 3.1 yaw=    -5 lidar=(3.5,3.5) id=2 triaged=2 cov=0.21 left=399s
+[ 31] FWD    xy=( 62.7, 19.3) z= 3.1 yaw=     1 lidar=(3.5,3.5) id=2 triaged=2 cov=0.22 left=396s
+[ 32] FWD    xy=( 65.6, 19.3) z= 3.1 yaw=     1 lidar=(3.5,3.5) id=2 triaged=2 cov=0.22 left=393s
+[ 33] FWD    xy=( 68.6, 19.5) z= 3.1 yaw=     1 lidar=(3.5,3.5) id=2 triaged=2 cov=0.23 left=390s
+[ 34] FWD    xy=( 71.6, 19.6) z= 3.1 yaw=     1 lidar=(3.5,3.5) id=3 triaged=2 cov=0.23 left=387s
+[ 35] TRIAGE xy=( 77.8, 21.6) z= 3.0 yaw=   -24 lidar=(3.5,3.5) id=3 triaged=3 cov=0.24 left=375s
+[ 36] CCW    xy=( 77.7, 21.6) z= 3.1 yaw=    10 lidar=(3.5,3.5) id=3 triaged=3 cov=0.24 left=372s
+[ 37] CCW    xy=( 77.7, 21.5) z= 3.2 yaw=    56 lidar=(3.5,3.5) id=3 triaged=3 cov=0.24 left=369s
+[ 38] CCW    xy=( 77.8, 21.4) z= 3.2 yaw=   101 lidar=(3.5,3.5) id=3 triaged=3 cov=0.24 left=366s
+[ 39] FWD    xy=( 77.1, 23.6) z= 3.2 yaw=   107 lidar=(3.5,3.5) id=3 triaged=3 cov=0.24 left=363s
+[ 40] FWD    xy=( 76.2, 26.6) z= 3.2 yaw=   107 lidar=(3.0,3.5) id=3 triaged=3 cov=0.24 left=360s
+[ 41] FWD    xy=( 75.9, 28.7) z= 3.2 yaw=    92 lidar=(3.5,3.5) id=3 triaged=3 cov=0.25 left=357s
+[ 42] FWD    xy=( 75.8, 31.7) z= 3.2 yaw=    92 lidar=(3.5,3.5) id=3 triaged=3 cov=0.25 left=354s
+[ 43] FWD    xy=( 75.7, 34.7) z= 3.1 yaw=    92 lidar=(3.5,3.5) id=3 triaged=3 cov=0.26 left=351s
+[ 44] FWD    xy=( 75.6, 37.7) z= 3.1 yaw=    92 lidar=(3.5,3.5) id=3 triaged=3 cov=0.26 left=348s
+[ 45] FWD    xy=( 75.6, 40.7) z= 3.1 yaw=    92 lidar=(3.5,3.5) id=3 triaged=3 cov=0.26 left=345s
+[ 46] FWD    xy=( 75.5, 43.7) z= 3.1 yaw=    92 lidar=(2.9,3.5) id=3 triaged=3 cov=0.27 left=342s
+[ 47] FWD    xy=( 75.8, 45.7) z= 3.3 yaw=    78 lidar=(3.5,3.5) id=3 triaged=3 cov=0.27 left=339s
+[ 48] FWD    xy=( 76.6, 48.5) z= 3.4 yaw=    77 lidar=(3.5,3.5) id=3 triaged=3 cov=0.27 left=336s
+[ 49] FWD    xy=( 77.3, 51.4) z= 3.4 yaw=    77 lidar=(3.5,3.5) id=3 triaged=3 cov=0.28 left=333s
+[ 50] FWD    xy=( 78.0, 54.3) z= 3.5 yaw=    77 lidar=(3.5,3.5) id=3 triaged=3 cov=0.28 left=330s
+[ 51] CCW    xy=( 78.2, 55.0) z= 3.3 yaw=   116 lidar=(3.5,3.5) id=3 triaged=3 cov=0.28 left=327s
+[ 52] FWD    xy=( 77.0, 56.9) z= 3.3 yaw=   122 lidar=(3.5,3.5) id=3 triaged=3 cov=0.29 left=324s
+[ 53] FWD    xy=( 75.4, 59.5) z= 3.3 yaw=   122 lidar=(3.5,3.5) id=3 triaged=3 cov=0.30 left=321s
+[ 54] FWD    xy=( 73.7, 62.1) z= 3.3 yaw=   122 lidar=(3.5,3.5) id=3 triaged=3 cov=0.30 left=318s
+[ 55] CCW    xy=( 73.3, 62.7) z= 3.2 yaw=   162 lidar=(3.5,3.5) id=3 triaged=3 cov=0.30 left=315s
+[ 56] FWD    xy=( 71.1, 63.2) z= 3.2 yaw=   168 lidar=(3.5,3.5) id=3 triaged=3 cov=0.31 left=312s
+[ 57] FWD    xy=( 68.2, 63.8) z= 3.3 yaw=   168 lidar=(3.5,3.5) id=3 triaged=3 cov=0.31 left=309s
+[ 58] FWD    xy=( 65.1, 64.5) z= 3.3 yaw=   168 lidar=(3.5,3.5) id=3 triaged=3 cov=0.32 left=306s
+[ 59] FWD    xy=( 62.2, 65.2) z= 3.3 yaw=   168 lidar=(3.5,3.5) id=3 triaged=3 cov=0.33 left=303s
+[ 60] FWD    xy=( 59.2, 66.0) z= 3.1 yaw=   168 lidar=(3.5,3.5) id=3 triaged=3 cov=0.33 left=300s
+[ 61] CW     xy=( 58.5, 66.2) z= 3.3 yaw=   128 lidar=(3.5,3.5) id=3 triaged=3 cov=0.34 left=297s
+[ 62] FWD    xy=( 57.2, 68.2) z= 3.3 yaw=   122 lidar=(3.5,3.5) id=3 triaged=3 cov=0.34 left=294s
+[ 63] FWD    xy=( 55.7, 70.8) z= 3.4 yaw=   122 lidar=(3.5,3.5) id=3 triaged=3 cov=0.35 left=291s
+[ 64] FWD    xy=( 54.3, 73.4) z= 3.5 yaw=   122 lidar=(3.5,3.5) id=3 triaged=3 cov=0.35 left=288s
+[ 65] CCW    xy=( 54.1, 74.0) z= 3.5 yaw=   161 lidar=(3.5,3.5) id=3 triaged=3 cov=0.35 left=285s
+[ 66] FWD    xy=( 52.0, 74.3) z= 3.3 yaw=   167 lidar=(3.5,3.5) id=3 triaged=3 cov=0.36 left=282s
+[ 67] FWD    xy=( 49.0, 75.0) z= 3.3 yaw=   167 lidar=(3.5,3.5) id=3 triaged=3 cov=0.36 left=279s
+[ 68] FWD    xy=( 46.0, 75.8) z= 3.4 yaw=   167 lidar=(3.5,3.5) id=3 triaged=3 cov=0.37 left=276s
+[ 69] FWD    xy=( 43.0, 76.6) z= 3.4 yaw=   167 lidar=(3.5,3.5) id=3 triaged=3 cov=0.37 left=273s
+[ 70] FWD    xy=( 40.0, 77.4) z= 3.4 yaw=   167 lidar=(3.5,3.5) id=3 triaged=3 cov=0.38 left=270s
+[ 71] FWD    xy=( 37.1, 78.1) z= 3.4 yaw=   167 lidar=(3.5,3.5) id=3 triaged=3 cov=0.38 left=267s
+[ 72] FWD    xy=( 34.3, 78.8) z= 3.4 yaw=   167 lidar=(3.5,3.5) id=3 triaged=3 cov=0.38 left=264s
+[ 73] CCW    xy=( 33.7, 79.0) z= 3.3 yaw=  -154 lidar=(3.5,3.5) id=3 triaged=3 cov=0.39 left=261s
+[ 74] FWD    xy=( 31.8, 77.8) z= 3.1 yaw=  -148 lidar=(3.5,3.5) id=3 triaged=3 cov=0.39 left=258s
+[ 75] FWD    xy=( 29.3, 76.2) z= 3.0 yaw=  -148 lidar=(3.5,3.5) id=3 triaged=3 cov=0.40 left=255s
+[ 76] FWD    xy=( 26.7, 74.6) z= 2.9 yaw=  -148 lidar=(3.5,3.5) id=3 triaged=3 cov=0.41 left=252s
+[ 77] FWD    xy=( 24.0, 73.0) z= 3.0 yaw=  -148 lidar=(3.5,3.5) id=3 triaged=3 cov=0.41 left=249s
+[ 78] FWD    xy=( 21.5, 71.4) z= 3.1 yaw=  -149 lidar=(3.5,3.5) id=3 triaged=3 cov=0.42 left=246s
+[ 79] FWD    xy=( 18.9, 69.8) z= 3.1 yaw=  -149 lidar=(3.5,3.5) id=3 triaged=3 cov=0.42 left=243s
+[ 80] CW     xy=( 18.3, 69.5) z= 3.0 yaw=   172 lidar=(3.5,3.5) id=3 triaged=3 cov=0.42 left=240s
+[ 81] CW     xy=( 18.3, 69.6) z= 3.1 yaw=   127 lidar=(3.5,3.5) id=3 triaged=3 cov=0.42 left=237s
+[ 82] FWD    xy=( 17.1, 71.6) z= 3.2 yaw=   121 lidar=(3.5,3.5) id=3 triaged=3 cov=0.43 left=234s
+[ 83] FWD    xy=( 15.6, 74.2) z= 3.2 yaw=   121 lidar=(3.5,3.5) id=3 triaged=3 cov=0.43 left=231s
+[ 84] CCW    xy=( 15.3, 74.8) z= 3.0 yaw=   161 lidar=(3.5,3.5) id=3 triaged=3 cov=0.44 left=228s
+[ 85] FWD    xy=( 13.1, 75.3) z= 3.0 yaw=   166 lidar=(3.5,3.5) id=3 triaged=3 cov=0.44 left=225s
+[ 86] FWD    xy=( 10.3, 76.0) z= 3.0 yaw=   166 lidar=(3.5,3.5) id=3 triaged=3 cov=0.44 left=222s
+[ 87] FWD    xy=(  7.3, 76.6) z= 3.1 yaw=   167 lidar=(3.5,3.5) id=3 triaged=3 cov=0.45 left=219s
+[ 88] CCW    xy=(  6.6, 76.7) z= 3.1 yaw=  -154 lidar=(3.5,3.5) id=3 triaged=3 cov=0.45 left=216s
+[ 89] FWD    xy=(  4.8, 75.5) z= 3.2 yaw=  -148 lidar=(3.5,3.5) id=3 triaged=3 cov=0.45 left=213s
+[ 90] CW     xy=(  4.3, 75.1) z= 3.1 yaw=   172 lidar=(3.5,3.5) id=3 triaged=3 cov=0.45 left=210s
+[ 91] CCW    xy=(  2.1, 75.5) z= 3.1 yaw=   167 lidar=(3.5,3.5) id=3 triaged=3 cov=0.45 left=207s
+[ 92] CCW    xy=(  1.5, 75.7) z= 3.2 yaw=  -154 lidar=(3.5,3.5) id=3 triaged=3 cov=0.45 left=204s
+[ 93] CCW    xy=(  1.5, 75.9) z= 3.3 yaw=  -109 lidar=(3.5,3.5) id=3 triaged=3 cov=0.45 left=201s
+[ 94] FWD    xy=(  1.0, 73.8) z= 3.3 yaw=  -103 lidar=(3.5,3.5) id=3 triaged=3 cov=0.45 left=198s
+[ 95] FWD    xy=(  0.4, 71.2) z= 3.3 yaw=   -95 lidar=(3.5,3.5) id=3 triaged=3 cov=0.45 left=195s
+[ 96] FWD    xy=(  0.5, 68.8) z= 3.3 yaw=   -88 lidar=(3.5,3.5) id=3 triaged=3 cov=0.45 left=192s
+[ 97] FWD    xy=(  0.5, 65.8) z= 3.3 yaw=   -88 lidar=(3.5,3.5) id=3 triaged=3 cov=0.46 left=189s
+[ 98] FWD    xy=(  0.6, 62.7) z= 3.2 yaw=   -88 lidar=(3.5,3.5) id=3 triaged=3 cov=0.46 left=186s
+[ 99] FWD    xy=(  0.8, 59.7) z= 3.2 yaw=   -88 lidar=(3.5,3.5) id=3 triaged=3 cov=0.46 left=183s
+[100] CCW    xy=(  0.8, 59.1) z= 3.1 yaw=   -49 lidar=(3.5,3.5) id=3 triaged=3 cov=0.46 left=180s
+[101] FWD    xy=(  2.4, 57.5) z= 3.1 yaw=   -43 lidar=(3.5,3.5) id=3 triaged=3 cov=0.46 left=177s
+[102] FWD    xy=(  4.6, 55.4) z= 3.0 yaw=   -43 lidar=(3.5,3.5) id=3 triaged=3 cov=0.46 left=174s
+[103] FWD    xy=(  6.9, 53.4) z= 2.9 yaw=   -43 lidar=(3.5,3.5) id=3 triaged=3 cov=0.46 left=171s
+[104] FWD    xy=(  9.2, 51.4) z= 2.9 yaw=   -44 lidar=(3.5,3.5) id=3 triaged=3 cov=0.47 left=168s
+[105] FWD    xy=( 11.4, 49.3) z= 3.0 yaw=   -44 lidar=(3.5,3.5) id=3 triaged=3 cov=0.47 left=165s
+[106] FWD    xy=( 13.5, 47.3) z= 3.0 yaw=   -44 lidar=(3.5,3.5) id=3 triaged=3 cov=0.48 left=162s
+[107] FWD    xy=( 15.6, 45.2) z= 3.0 yaw=   -44 lidar=(3.5,3.5) id=4 triaged=3 cov=0.49 left=159s
+[108] TRIAGE xy=( 23.8, 43.5) z= 3.1 yaw=   -54 lidar=(3.5,3.5) id=4 triaged=4 cov=0.50 left=142s
+[109] FWD    xy=( 24.8, 41.7) z= 3.2 yaw=   -60 lidar=(3.5,3.5) id=4 triaged=4 cov=0.50 left=139s
+[110] FWD    xy=( 26.4, 39.2) z= 3.3 yaw=   -60 lidar=(3.5,3.5) id=4 triaged=4 cov=0.51 left=136s
+[111] FWD    xy=( 28.0, 36.5) z= 3.3 yaw=   -60 lidar=(3.5,3.5) id=4 triaged=4 cov=0.51 left=133s
+[112] CW     xy=( 28.3, 35.9) z= 3.3 yaw=   -99 lidar=(3.5,3.0) id=4 triaged=4 cov=0.51 left=130s
+[113] CW     xy=( 28.3, 36.0) z= 3.2 yaw=  -144 lidar=(3.5,3.5) id=4 triaged=4 cov=0.51 left=127s
+[114] CW     xy=( 28.4, 36.2) z= 3.2 yaw=   171 lidar=(3.5,3.5) id=4 triaged=4 cov=0.51 left=124s
+[115] FWD    xy=( 26.2, 36.8) z= 3.2 yaw=   166 lidar=(3.5,3.5) id=4 triaged=4 cov=0.51 left=121s
+[116] FWD    xy=( 23.2, 37.5) z= 3.2 yaw=   166 lidar=(3.5,3.5) id=4 triaged=4 cov=0.52 left=118s
+[117] CCW    xy=( 22.4, 37.8) z= 3.3 yaw=  -154 lidar=(3.5,3.5) id=4 triaged=4 cov=0.52 left=115s
+[118] FWD    xy=( 20.3, 36.7) z= 3.3 yaw=  -149 lidar=(3.5,3.5) id=4 triaged=4 cov=0.52 left=112s
+[119] FWD    xy=( 17.7, 35.2) z= 3.3 yaw=  -149 lidar=(3.5,3.5) id=4 triaged=4 cov=0.53 left=109s
+[120] CCW    xy=( 17.1, 34.9) z= 3.2 yaw=  -109 lidar=(3.5,3.5) id=4 triaged=4 cov=0.53 left=106s
+[121] FWD    xy=( 16.6, 32.7) z= 3.2 yaw=  -103 lidar=(3.5,3.5) id=4 triaged=4 cov=0.53 left=103s
+[122] FWD    xy=( 15.9, 29.8) z= 3.3 yaw=  -103 lidar=(3.5,3.5) id=4 triaged=4 cov=0.54 left=100s
+[123] FWD    xy=( 15.1, 26.8) z= 3.1 yaw=  -103 lidar=(3.5,3.0) id=4 triaged=4 cov=0.54 left=97s
+[124] FWD    xy=( 15.0, 24.8) z= 3.0 yaw=   -89 lidar=(3.5,3.5) id=4 triaged=4 cov=0.55 left=94s
+[125] FWD    xy=( 15.0, 21.8) z= 3.1 yaw=   -89 lidar=(3.5,3.5) id=4 triaged=4 cov=0.55 left=91s
+[126] FWD    xy=( 15.1, 18.8) z= 3.1 yaw=   -88 lidar=(3.5,3.5) id=4 triaged=4 cov=0.56 left=88s
+[127] FWD    xy=( 15.2, 15.8) z= 3.1 yaw=   -88 lidar=(3.5,3.5) id=4 triaged=4 cov=0.57 left=85s
+[128] FWD    xy=( 15.3, 12.7) z= 3.2 yaw=   -88 lidar=(3.5,3.5) id=4 triaged=4 cov=0.58 left=82s
+[129] CW     xy=( 15.2, 12.0) z= 3.2 yaw=  -128 lidar=(3.5,3.5) id=4 triaged=4 cov=0.58 left=79s
+[130] CCW    xy=( 13.6, 10.3) z= 3.2 yaw=  -134 lidar=(3.5,3.5) id=4 triaged=4 cov=0.58 left=76s
+[131] CCW    xy=( 13.1,  9.8) z= 3.1 yaw=   -94 lidar=(3.5,3.5) id=4 triaged=4 cov=0.59 left=73s
+[132] CCW    xy=( 13.0,  9.9) z= 3.2 yaw=   -49 lidar=(3.5,3.5) id=4 triaged=4 cov=0.59 left=70s
+[133] FWD    xy=( 14.6,  8.5) z= 3.2 yaw=   -43 lidar=(3.5,3.5) id=4 triaged=4 cov=0.59 left=67s
+[134] FWD    xy=( 16.8,  6.4) z= 3.3 yaw=   -43 lidar=(3.5,3.5) id=4 triaged=4 cov=0.60 left=64s
+[135] FWD    xy=( 19.1,  4.2) z= 3.3 yaw=   -43 lidar=(3.5,3.5) id=4 triaged=4 cov=0.60 left=61s
+[136] CCW    xy=( 19.6,  3.7) z= 3.1 yaw=    -4 lidar=(3.4,3.4) id=4 triaged=4 cov=0.60 left=58s
+[137] CCW    xy=( 19.5,  3.6) z= 3.0 yaw=    41 lidar=(3.5,3.5) id=4 triaged=4 cov=0.60 left=55s
+[138] CCW    xy=( 19.5,  3.5) z= 3.0 yaw=    86 lidar=(3.5,3.5) id=4 triaged=4 cov=0.60 left=52s
+[139] FWD    xy=( 19.5,  5.8) z= 3.0 yaw=    92 lidar=(3.5,3.5) id=4 triaged=4 cov=0.60 left=49s
+[140] FWD    xy=( 19.4,  8.9) z= 3.0 yaw=    92 lidar=(3.5,3.5) id=4 triaged=4 cov=0.60 left=46s
+[141] FWD    xy=( 19.2, 12.1) z= 3.0 yaw=    91 lidar=(3.5,3.5) id=4 triaged=4 cov=0.60 left=43s
+[142] FWD    xy=( 19.1, 15.2) z= 3.1 yaw=    92 lidar=(3.5,3.5) id=4 triaged=4 cov=0.60 left=40s
+[143] FWD    xy=( 18.9, 18.3) z= 3.1 yaw=    92 lidar=(3.5,3.5) id=4 triaged=4 cov=0.61 left=37s
+[144] FWD    xy=( 18.7, 21.3) z= 3.1 yaw=    92 lidar=(3.5,3.5) id=4 triaged=4 cov=0.61 left=34s
+[145] CW     xy=( 18.7, 22.1) z= 3.2 yaw=    52 lidar=(3.5,3.5) id=4 triaged=4 cov=0.61 left=31s
+[146] FWD    xy=( 20.2, 23.8) z= 3.3 yaw=    46 lidar=(3.5,3.5) id=4 triaged=4 cov=0.61 left=28s
+[147] CCW    xy=( 20.6, 24.4) z= 3.3 yaw=    86 lidar=(3.5,3.5) id=4 triaged=4 cov=0.61 left=25s
+[148] CCW    xy=( 20.8, 24.1) z= 3.3 yaw=   131 lidar=(3.5,3.5) id=4 triaged=4 cov=0.61 left=22s
+[149] FWD    xy=( 19.3, 25.5) z= 3.3 yaw=   136 lidar=(3.5,3.5) id=4 triaged=4 cov=0.61 left=19s
+[150] FWD    xy=( 17.1, 27.6) z= 3.3 yaw=   136 lidar=(3.5,3.5) id=4 triaged=4 cov=0.61 left=16s
+[151] CW     xy=( 16.4, 28.2) z= 3.3 yaw=    97 lidar=(3.5,3.5) id=4 triaged=4 cov=0.61 left=13s
+[152] FWD    xy=( 16.0, 30.5) z= 3.3 yaw=    91 lidar=(3.5,3.5) id=4 triaged=4 cov=0.61 left=10s
+[153] FWD    xy=( 15.9, 33.7) z= 3.2 yaw=    91 lidar=(3.5,3.5) id=4 triaged=4 cov=0.61 left=7s
+[154] CCW    xy=( 15.9, 34.3) z= 3.2 yaw=   130 lidar=(3.5,3.5) id=4 triaged=4 cov=0.61 left=4s
+[155] FWD    xy=( 14.4, 35.8) z= 3.1 yaw=   136 lidar=(3.5,3.5) id=4 triaged=4 cov=0.61 left=1s
+[156] FWD    xy=( 13.7, 36.4) z= 3.1 yaw=   136 lidar=(3.5,3.5) id=4 triaged=4 cov=0.61 left=0s
+
+DONE in 1120 s wall | identified 4/9 triaged 4 coverage 0.61
+Simulation container 'simulation-container-inst0' stopped.
+Aircraft container 'aircraft-container-inst0_1' stopped.
+Network aas-sim-network-inst0 removed.
+
