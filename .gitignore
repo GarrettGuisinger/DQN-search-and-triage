@@ -25,6 +25,7 @@
 !compare_sizes_curves.png
 !h256_triage_action_stage3.pth
 !h256_stage3_seed2.pth
+!h256_stage3_seed3.pth
 !docs/
 !aas_compare/
 !aas_compare/run_experiment_gazebo.py
@@ -38,3 +39,7 @@
 !aas_compare/gazebo_results/summary.txt
 !aas_compare/gazebo_results/raw/
 !aas_compare/gazebo_results/raw/**
+!aas_compare/compare_seed3_gazebo.sh
+!aas_compare/merge_gazebo_results.py
+!aas_compare/gazebo_results_seed3/
+!aas_compare/gazebo_results_seed3/**

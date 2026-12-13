@@ -1,0 +1,67 @@
+[2026-12-12 12:49:53] === overnight Gazebo run (0 runs already done, now with --no-lidar) -- controllers ['dqn'], model /home/kylem/models/h256_stage3_seed3.pth -- deadline in 30.0 h (2026-12-13 18:49:53) ===
+[2026-12-12 12:50:29]   layout hood_40_0: city_arena.sdf written: hood, seed 0, 40 m, 2 buildings, 9 people, start (row, col) (20, 1)  | image rebuild OK in 35s
+[2026-12-12 13:09:52] [  1] 40_hood_0_dqn                  1163s wall | final cov=0.99 id=9/9 triaged=9
+[2026-12-12 13:10:02]   layout downtown_40_0: city_arena.sdf written: downtown, seed 0, 40 m, 2 buildings, 9 people, start (row, col) (20, 1)  | image rebuild OK in 10s
+[2026-12-12 13:29:03] [  2] 40_downtown_0_dqn              1140s wall | final cov=0.96 id=8/9 triaged=8
+[2026-12-12 13:29:13]   layout hood_60_0: city_arena.sdf written: hood, seed 0, 60 m, 6 buildings, 9 people, start (row, col) (30, 1)  | image rebuild OK in 10s
+[2026-12-12 13:48:29] [  3] 60_hood_0_dqn                  1155s wall | final cov=0.84 id=8/9 triaged=8
+[2026-12-12 13:48:38]   layout downtown_60_0: city_arena.sdf written: downtown, seed 0, 60 m, 5 buildings, 9 people, start (row, col) (30, 1)  | image rebuild OK in 10s
+[2026-12-12 14:08:32] [  4] 60_downtown_0_dqn              1193s wall | final cov=0.63 id=9/9 triaged=6
+[2026-12-12 14:08:42]   layout hood_80_0: city_arena.sdf written: hood, seed 0, 80 m, 8 buildings, 9 people, start (row, col) (40, 1)  | image rebuild OK in 10s
+[2026-12-12 14:27:36] [  5] 80_hood_0_dqn                  1133s wall | final cov=0.49 id=7/9 triaged=6
+[2026-12-12 14:27:46]   layout downtown_80_0: city_arena.sdf written: downtown, seed 0, 80 m, 14 buildings, 9 people, start (row, col) (40, 1)  | image rebuild OK in 10s
+[2026-12-12 14:46:32] [  6] 80_downtown_0_dqn              1125s wall | final cov=0.36 id=4/9 triaged=4
+[2026-12-12 14:46:32] === seed 0 pass complete ===
+[2026-12-12 14:46:42]   layout hood_40_1: city_arena.sdf written: hood, seed 1, 40 m, 2 buildings, 9 people, start (row, col) (20, 1)  | image rebuild OK in 10s
+[2026-12-12 15:07:33] [  7] 40_hood_1_dqn                  1250s wall | final cov=0.98 id=9/9 triaged=8
+[2026-12-12 15:07:43]   layout downtown_40_1: city_arena.sdf written: downtown, seed 1, 40 m, 3 buildings, 9 people, start (row, col) (20, 1)  | image rebuild OK in 10s
+[2026-12-12 15:27:18] [  8] 40_downtown_1_dqn              1174s wall | final cov=0.89 id=9/9 triaged=9
+[2026-12-12 15:27:28]   layout hood_60_1: city_arena.sdf written: hood, seed 1, 60 m, 6 buildings, 9 people, start (row, col) (30, 1)  | image rebuild OK in 10s
+[2026-12-12 15:46:15] [  9] 60_hood_1_dqn                  1127s wall | final cov=0.84 id=8/9 triaged=7
+[2026-12-12 15:46:26]   layout downtown_60_1: city_arena.sdf written: downtown, seed 1, 60 m, 10 buildings, 9 people, start (row, col) (30, 1)  | image rebuild OK in 10s
+[2026-12-12 16:06:06] [ 10] 60_downtown_1_dqn              1180s wall | final cov=0.66 id=7/9 triaged=7
+[2026-12-12 16:06:17]   layout hood_80_1: city_arena.sdf written: hood, seed 1, 80 m, 10 buildings, 9 people, start (row, col) (40, 1)  | image rebuild OK in 10s
+[2026-12-12 16:24:26] [ 11] 80_hood_1_dqn                  1089s wall | final cov=0.56 id=5/9 triaged=5
+[2026-12-12 16:24:36]   layout downtown_80_1: city_arena.sdf written: downtown, seed 1, 80 m, 13 buildings, 9 people, start (row, col) (40, 1)  | image rebuild OK in 10s
+[2026-12-12 16:43:26] [ 12] 80_downtown_1_dqn              1129s wall | final cov=0.63 id=6/9 triaged=6
+[2026-12-12 16:43:26] === seed 1 pass complete ===
+[2026-12-12 16:43:36]   layout hood_40_2: city_arena.sdf written: hood, seed 2, 40 m, 2 buildings, 9 people, start (row, col) (20, 1)  | image rebuild OK in 10s
+[2026-12-12 17:02:32] [ 13] 40_hood_2_dqn                  1135s wall | final cov=0.97 id=9/9 triaged=8
+[2026-12-12 17:02:42]   layout downtown_40_2: city_arena.sdf written: downtown, seed 2, 40 m, 2 buildings, 9 people, start (row, col) (20, 1)  | image rebuild OK in 10s
+[2026-12-12 17:21:28] [ 14] 40_downtown_2_dqn              1126s wall | final cov=0.87 id=9/9 triaged=8
+[2026-12-12 17:21:39]   layout hood_60_2: city_arena.sdf written: hood, seed 2, 60 m, 6 buildings, 9 people, start (row, col) (30, 1)  | image rebuild OK in 10s
+[2026-12-12 17:40:40] [ 15] 60_hood_2_dqn                  1141s wall | final cov=0.71 id=7/9 triaged=7
+[2026-12-12 17:40:50]   layout downtown_60_2: city_arena.sdf written: downtown, seed 2, 60 m, 6 buildings, 9 people, start (row, col) (30, 1)  | image rebuild OK in 10s
+[2026-12-12 18:00:06] [ 16] 60_downtown_2_dqn              1155s wall | final cov=0.83 id=8/9 triaged=7
+[2026-12-12 18:00:16]   layout hood_80_2: city_arena.sdf written: hood, seed 2, 80 m, 8 buildings, 9 people, start (row, col) (40, 1)  | image rebuild OK in 10s
+[2026-12-12 18:19:06] [ 17] 80_hood_2_dqn                  1129s wall | final cov=0.55 id=7/9 triaged=7
+[2026-12-12 18:19:15]   layout downtown_80_2: city_arena.sdf written: downtown, seed 2, 80 m, 18 buildings, 9 people, start (row, col) (40, 1)  | image rebuild OK in 10s
+[2026-12-12 18:38:11] [ 18] 80_downtown_2_dqn              1135s wall | final cov=0.61 id=5/9 triaged=5
+[2026-12-12 18:38:11] === seed 2 pass complete ===
+[2026-12-12 18:38:21]   layout hood_40_3: city_arena.sdf written: hood, seed 3, 40 m, 2 buildings, 9 people, start (row, col) (20, 1)  | image rebuild OK in 10s
+[2026-12-12 18:56:55] [ 19] 40_hood_3_dqn                  1114s wall | final cov=1.00 id=9/9 triaged=8
+[2026-12-12 18:57:05]   layout downtown_40_3: city_arena.sdf written: downtown, seed 3, 40 m, 3 buildings, 9 people, start (row, col) (20, 1)  | image rebuild OK in 10s
+[2026-12-12 19:15:59] [ 20] 40_downtown_3_dqn              1134s wall | final cov=0.90 id=8/9 triaged=8
+[2026-12-12 19:16:10]   layout hood_60_3: city_arena.sdf written: hood, seed 3, 60 m, 6 buildings, 9 people, start (row, col) (30, 1)  | image rebuild OK in 11s
+[2026-12-12 19:34:58] [ 21] 60_hood_3_dqn                  1128s wall | final cov=0.82 id=6/9 triaged=5
+[2026-12-12 19:35:09]   layout downtown_60_3: city_arena.sdf written: downtown, seed 3, 60 m, 9 buildings, 9 people, start (row, col) (30, 1)  | image rebuild OK in 11s
+[2026-12-12 19:55:25] [ 22] 60_downtown_3_dqn              1215s wall | final cov=0.80 id=8/9 triaged=8
+[2026-12-12 19:55:35]   layout hood_80_3: city_arena.sdf written: hood, seed 3, 80 m, 8 buildings, 9 people, start (row, col) (40, 1)  | image rebuild OK in 10s
+[2026-12-12 20:14:46] [ 23] 80_hood_3_dqn                  1150s wall | final cov=0.60 id=7/9 triaged=6
+[2026-12-12 20:14:57]   layout downtown_80_3: city_arena.sdf written: downtown, seed 3, 80 m, 13 buildings, 9 people, start (row, col) (40, 1)  | image rebuild OK in 11s
+[2026-12-12 20:34:28] [ 24] 80_downtown_3_dqn              1170s wall | final cov=0.53 id=3/9 triaged=3
+[2026-12-12 20:34:28] === seed 3 pass complete ===
+[2026-12-12 20:34:38]   layout hood_40_4: city_arena.sdf written: hood, seed 4, 40 m, 2 buildings, 9 people, start (row, col) (20, 1)  | image rebuild OK in 11s
+[2026-12-12 20:53:28] [ 25] 40_hood_4_dqn                  1129s wall | final cov=0.97 id=9/9 triaged=9
+[2026-12-12 20:53:37]   layout downtown_40_4: city_arena.sdf written: downtown, seed 4, 40 m, 3 buildings, 9 people, start (row, col) (20, 1)  | image rebuild OK in 10s
+[2026-12-12 21:13:18] [ 26] 40_downtown_4_dqn              1180s wall | final cov=0.99 id=9/9 triaged=9
+[2026-12-12 21:13:28]   layout hood_60_4: city_arena.sdf written: hood, seed 4, 60 m, 6 buildings, 9 people, start (row, col) (30, 1)  | image rebuild OK in 9s
+[2026-12-12 21:32:44] [ 27] 60_hood_4_dqn                  1155s wall | final cov=0.75 id=6/9 triaged=5
+[2026-12-12 21:32:54]   layout downtown_60_4: city_arena.sdf written: downtown, seed 4, 60 m, 9 buildings, 9 people, start (row, col) (30, 1)  | image rebuild OK in 11s
+[2026-12-12 21:52:01] [ 28] 60_downtown_4_dqn              1146s wall | final cov=0.78 id=7/9 triaged=7
+[2026-12-12 21:52:12]   layout hood_80_4: city_arena.sdf written: hood, seed 4, 80 m, 9 buildings, 9 people, start (row, col) (40, 1)  | image rebuild OK in 11s
+[2026-12-12 22:10:47] [ 29] 80_hood_4_dqn                  1115s wall | final cov=0.64 id=6/9 triaged=4
+[2026-12-12 22:10:58]   layout downtown_80_4: city_arena.sdf written: downtown, seed 4, 80 m, 17 buildings, 9 people, start (row, col) (40, 1)  | image rebuild OK in 11s
+[2026-12-12 22:30:02] [ 30] 80_downtown_4_dqn              1143s wall | final cov=0.49 id=3/9 triaged=3
+[2026-12-12 22:30:02] === seed 4 pass complete ===
+[2026-12-12 22:30:02] === done. 30 runs completed (full requested grid) -> /home/kylem/aas_experiments/size_tile6_gazebo_seed3 ===

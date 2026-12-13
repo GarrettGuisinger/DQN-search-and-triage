@@ -1,0 +1,18 @@
+Gazebo, headless, 500 s per run, 30 layouts flown by all 2 controllers (matched by size/style/seed).
+
+-- 40 m x 40 m (n=10 layouts) --
+  BA* tile 6      : coverage 0.711 ±0.032   identified  6.80 ±0.26   triaged  6.50 ±0.44   (people 9.0)
+  DQN seed 3      : coverage 0.952 ±0.029   identified  8.80 ±0.26   triaged  8.40 ±0.32   (people 9.0)
+  DQN seed 3 minus BA* tile 6, same layouts: cov +0.241 ±0.053,  ident +2.000 ±0.413,  triaged +1.900 ±0.616
+
+-- 60 m x 60 m (n=10 layouts) --
+  BA* tile 6      : coverage 0.526 ±0.049   identified  5.80 ±0.87   triaged  4.90 ±1.03   (people 9.0)
+  DQN seed 3      : coverage 0.766 ±0.047   identified  7.40 ±0.60   triaged  6.70 ±0.66   (people 9.0)
+  DQN seed 3 minus BA* tile 6, same layouts: cov +0.240 ±0.077,  ident +1.600 ±1.101,  triaged +1.800 ±1.085
+
+-- 80 m x 80 m (n=10 layouts) --
+  BA* tile 6      : coverage 0.403 ±0.044   identified  3.10 ±1.11   triaged  2.90 ±0.99   (people 9.0)
+  DQN seed 3      : coverage 0.546 ±0.052   identified  5.30 ±0.97   triaged  4.90 ±0.85   (people 9.0)
+  DQN seed 3 minus BA* tile 6, same layouts: cov +0.143 ±0.073,  ident +2.200 ±1.673,  triaged +2.000 ±1.461
+
+± is a 95% CI over layouts; with only a few layouts per size, treat it as rough.

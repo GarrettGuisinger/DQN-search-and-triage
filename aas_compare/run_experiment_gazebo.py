@@ -34,7 +34,7 @@ import numpy as np
 
 REPO = os.path.expanduser("~/dev/aerial-autonomy-stack")
 START_HERE = os.path.join(REPO, "start_here")
-MODEL = os.path.expanduser("~/models/h256_triage_action_stage3.pth")
+MODEL = os.path.expanduser("~/models/h256_triage_action_stage3.pth")   # default; override with --model
 CONTAINER_NAMES = ["simulation-container-inst0", "aircraft-container-inst0_1"]
 NETWORK_NAME = "aas-sim-network-inst0"
 
@@ -122,7 +122,7 @@ def save_results(outdir, results, meta):
            for (size, alg), rows in results.items() for i, row in enumerate(rows)},
     )
     with open(os.path.join(outdir, "summary.txt"), "w") as f:
-        f.write(f"DQN (h256_triage_action_stage3) vs BA* tile={meta['tile']}, REAL Gazebo, headless, "
+        f.write(f"DQN ({meta.get('label', 'h256_triage_action_stage3')}) vs BA* tile={meta['tile']}, REAL Gazebo, headless, "
                 f"{meta['time']:.0f} s/run -- PARTIAL/incremental, updated after every run\n\n")
         for size in meta["sizes"]:
             f.write(f"-- {size} m x {size} m --\n")
@@ -229,19 +229,29 @@ def main():
     ap.add_argument("--time", type=float, default=500.0)
     ap.add_argument("--deadline-hours", type=float, default=9.0)
     ap.add_argument("--per-run-cap-s", type=int, default=4200, help="hard kill a single run after this many seconds")
+    ap.add_argument("--model", default=MODEL, help="DQN checkpoint (.pth) to fly")
+    ap.add_argument("--algs", nargs="+", default=["bastar", "dqn"], choices=["bastar", "dqn"],
+                    help="controllers to run on every layout (e.g. just `dqn` to reuse an earlier BA* grid)")
+    ap.add_argument("--label", default=None, help="name of the DQN model in the summary (default: the model file name)")
     a = ap.parse_args()
+    a.model = os.path.expanduser(a.model)
+    if not os.path.exists(a.model):
+        sys.exit(f"model not found: {a.model}")
+    label = a.label or os.path.splitext(os.path.basename(a.model))[0]
 
     os.makedirs(a.outdir, exist_ok=True)
     raw_dir = os.path.join(a.outdir, "raw")
     os.makedirs(raw_dir, exist_ok=True)
     progress_log = os.path.join(a.outdir, "progress.log")
 
-    meta = dict(sizes=a.sizes, styles=a.styles, tile=a.tile, time=a.time, people=a.people)
+    meta = dict(sizes=a.sizes, styles=a.styles, tile=a.tile, time=a.time, people=a.people,
+                model=a.model, label=label, algs=a.algs)
     results, done = load_existing(a.outdir, a.sizes)
     n_done = sum(len(v) for v in results.values())
 
     deadline = time.time() + a.deadline_hours * 3600
     log(f"=== {'resuming' if done else 'overnight'} Gazebo run ({n_done} runs already done, now with --no-lidar)"
+        f" -- controllers {a.algs}, model {a.model}"
         f" -- deadline in {a.deadline_hours:.1f} h ({time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(deadline))}) ===",
         progress_log)
 
@@ -252,18 +262,18 @@ def main():
             for style in a.styles:
                 if time.time() > deadline:
                     stopped_early = True; break
-                if all((size, style, seed, alg) in done for alg in ("bastar", "dqn")):
+                if all((size, style, seed, alg) in done for alg in a.algs):
                     continue  # resumed: this whole layout was already finished before restart
                 if not gen_and_build_layout(seed, style, size, a.people, progress_log):
                     continue  # skip this layout on build failure, keep going
-                for alg in ("bastar", "dqn"):
+                for alg in a.algs:
                     if time.time() > deadline:
                         stopped_early = True; break
                     tag = f"{size}_{style}_{seed}_{alg}"
                     if (size, style, seed, alg) in done:
                         continue  # resumed: this run was already completed before restart
                     if alg == "dqn":
-                        cmd = [sys.executable, "dqn_run.py", "--model", MODEL, "--time", str(a.time),
+                        cmd = [sys.executable, "dqn_run.py", "--model", a.model, "--time", str(a.time),
                                "--seed", str(seed), "--takeoff-wait", "150", "--no-lidar"]
                     else:
                         cmd = [sys.executable, "bastar_run.py", "--tile", str(a.tile), "--time", str(a.time),
