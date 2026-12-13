@@ -1,6 +1,11 @@
 # Aerial Autonomy Stack (AAS) Setup Guide
 
-Setup for [JacopoPan/aerial-autonomy-stack](https://github.com/JacopoPan/aerial-autonomy-stack) on Windows via WSL2 with NVIDIA GPU passthrough.
+Setup for our fork of the Aerial Autonomy Stack, [GarrettGuisinger/aerial-autonomy-stack](https://github.com/GarrettGuisinger/aerial-autonomy-stack)
+(based on [JacopoPan/aerial-autonomy-stack](https://github.com/JacopoPan/aerial-autonomy-stack)), on Windows via WSL2 with NVIDIA GPU
+passthrough, and for running the 3D DQN vs BA* evaluation (steps 8-11).
+
+The fork must be cloned to `~/aerial-autonomy-stack` (the path the evaluation scripts in `aas_compare/` expect;
+to use another location, set `AAS_REPO` to it).
 
 ## Prerequisites
 
@@ -84,11 +89,11 @@ sudo service docker restart
 
 Verify: `docker run --rm --gpus all nvidia/cuda:12.2.0-base-ubuntu22.04 nvidia-smi`
 
-## 6. Clone AAS
+## 6. Clone the AAS fork
 
 ```bash
 cd ~
-git clone https://github.com/JacopoPan/aerial-autonomy-stack.git
+git clone https://github.com/GarrettGuisinger/aerial-autonomy-stack.git ~/aerial-autonomy-stack
 cd ~/aerial-autonomy-stack/start_here/
 ./tests/check_requirements.sh
 ```
@@ -104,70 +109,82 @@ cd ~/aerial-autonomy-stack/start_here/
 
 Stalls? `Ctrl+C` and re-run — cached layers persist.
 
-Faster: pull pre-built images instead:
-```bash
-for name in aircraft ground simulation; do
-  docker pull ghcr.io/jacopopan/${name}-image:latest
-  docker tag ghcr.io/jacopopan/${name}-image:latest ${name}-image:latest
-done
-```
+Build from the fork as above. Do **not** use the pre-built upstream images (`ghcr.io/jacopopan/...`): they lack the
+fork's changes (drone lidars, offboard control, ZMQ bridge, city world), and the DQN/BA* runs will not work with them.
 
-## 8. Run the simulation
+## 8. Python environment for the evaluation
+
+The DQN/BA* runners and the evaluation driver run in a Python 3.12 virtual environment at `~/aas-venv`
+(the path the `aas_compare/*.sh` scripts activate).
 
 ```bash
-cd ~/aerial-autonomy-stack/start_here/
-NUM_QUADS=1 WORLD=swiss_town RTF=3 PLOT=true ./sim_run.sh
-# AUTOPILOT=px4|ardupilot|betaflight  HEADLESS=true
-# NUM_VTOLS/NUM_TAILS=0,1,...  WORLD=apple_orchard|shibuya_crossing|swiss_town|waterworld|crematoria|impalpable_greyness  RTF=0,1,2,...
+sudo apt install -y python3-pip python3-venv python3-dev build-essential git libzmq3-dev
+python3 -m venv ~/aas-venv
+source ~/aas-venv/bin/activate
+pip install --upgrade pip
+cd ~/aerial-autonomy-stack
+pip install -e aas-gym/
+pip install torch
 ```
 
-Opens 3 windows: **Simulation**, **Ground**, **QUAD1**. Don't close them.
+Versions used for the report: Python 3.12.3, torch 2.15.0, gymnasium 1.4.0, numpy 2.5.5.
 
-## 9. Bugfix
+## 9. Trained model
 
-In the Simulation window, `Ctrl+b w` → `px4_sitl` tab:
+Copy the seed 1 checkpoint from this repository to `~/models/` (the evaluation's default `--model`):
 
 ```bash
-export LD_LIBRARY_PATH=/usr/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH
+mkdir -p ~/models
+cp /mnt/c/<path-to>/DQN-search-and-triage/h256_triage_action_stage3.pth ~/models/
 ```
 
-Press ↑ to recall the px4 launch command, run it again.
+## 10. Test: fly the DQN on one world
 
-<details>
-<summary>Why (click to expand)</summary>
-
-PX4 links against the ROS2 Jazzy vendor copy of `libgz-transport13`
-(13.6.0) instead of the system copy (13.7.0) that `gz sim` uses. Same
-SONAME, different minor version — breaks Gazebo's discovery handshake, so
-PX4 hangs on "waiting for Gazebo world." The export forces the correct
-library first.
-
-Verify: `ldd /aas/github_apps/PX4-Autopilot/build/px4_sitl_default/bin/px4 | grep -i transport` should show `/usr/lib/x86_64-linux-gnu/...`.
-
-Expected after the fix: `Gazebo world is ready`, plus two harmless
-warnings (`ekf2 missing data` clears in seconds; `No connection to the
-GCS` is unrelated to the ROS2 control path).
-
-</details>
-
-## 10. Daily startup
+Generate one city world, bake it into the simulation image, and fly the DQN on it with the GUI open. This is the same
+thing the evaluation script does for each world (step 11), so if it works here the full evaluation will too.
 
 ```bash
 sudo service docker start
-cd ~/aerial-autonomy-stack/start_here/
-NUM_QUADS=1 WORLD=swiss_town RTF=3 PLOT=true ./sim_run.sh
+source ~/aas-venv/bin/activate
+cd ~/aerial-autonomy-stack/start_here
+
+# 1. generate the world (writes simulation_worlds/city_arena.sdf + city_arena_layout.json)
+python3 make_city_world.py --seed 0 --style downtown --size 60 --people 9
+
+# 2. rebuild simulation-image with that world (~30-40 s; the world is copied into the image, not read at runtime)
+docker build --provenance=false -t simulation-image -f docker/simulation.dockerfile ..
+
+# 3. fly the DQN for 500 s of sim time, with the Gazebo / QGC / rviz windows open
+python3 dqn_run.py --model ~/models/h256_triage_action_stage3.pth --time 500 --seed 0 --takeoff-wait 150 --no-lidar --gui
 ```
 
-Apply step 9's fix if `px4_sitl` times out.
+Don't close the windows during the run. The terminal prints one line per decision (action, position, people
+identified/triaged, coverage) and ends with a `DONE ... identified X/Y triaged Z coverage C` summary. For BA* on the
+same world, replace step 3 with
+`python3 bastar_run.py --tile 6 --time 500 --seed 0 --takeoff-wait 150 --no-lidar --gui`.
+Other worlds: `--style hood|downtown`, `--size 40|60|80`, `--seed 0-4` (the evaluation uses all 30 combinations).
+Drop `--gui` to run headless (much faster on WSL2).
 
-Fly (QUAD1 window → `Ctrl+b w` → `ap_interface`):
-```bash
-ros2 action send_goal /Drone1/takeoff_action autopilot_interface_msgs/action/Takeoff '{takeoff_altitude: 30.0}'
-ros2 action send_goal /Drone1/land_action autopilot_interface_msgs/action/Land '{landing_altitude: 0.0}'
+## 11. Run the 3D evaluation
+
+Make sure Docker is running (`sudo service docker start`) and no simulation is open, then from Windows:
+
+```powershell
+wsl -d Ubuntu-24.04 -- bash /mnt/c/<path-to>/DQN-search-and-triage/aas_compare/compare_sizes_gazebo.sh
 ```
 
-Shut down: hit any key in the sim-launch terminal, or:
+The script runs headless. For each of the 30 worlds (40/60/80 m x hood/downtown x seeds 0-4) it generates the world,
+rebuilds `simulation-image` (about 30-40 s, cached layers), then flies BA* (tile 6 m) and the DQN for 500 s of sim
+time each, with the unused 3D Livox sensor disabled (`--no-lidar`). Raw logs, `results.npz`, and `summary.txt` go to
+`~/aas_experiments/size_tile6_gazebo`. It stops starting new runs after 9 h; run it again to resume from the
+completed runs. Our results are in `aas_compare/gazebo_results/`.
+
+To watch the evaluation runs, call the driver directly with `--gui` (much slower; each run's time limit is raised
+to 12,600 s). For example, one 60 m downtown world:
+
 ```bash
-tmux kill-server && pkill -f gz
-docker ps -q | xargs -r docker stop
+source ~/aas-venv/bin/activate
+python3 /mnt/c/<path-to>/DQN-search-and-triage/aas_compare/run_experiment_gazebo.py --gui \
+    --outdir ~/aas_experiments/gui_test --out-png ~/aas_experiments/gui_test/curves.png \
+    --sizes 60 --styles downtown --max-seeds 1
 ```

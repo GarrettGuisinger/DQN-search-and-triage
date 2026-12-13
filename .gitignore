@@ -40,6 +40,7 @@
 !aas_compare/gazebo_results/raw/
 !aas_compare/gazebo_results/raw/**
 !aas_compare/compare_seed3_gazebo.sh
+!aas_compare/compare_sizes_gazebo.sh
 !aas_compare/merge_gazebo_results.py
 !aas_compare/gazebo_results_seed3/
 !aas_compare/gazebo_results_seed3/**

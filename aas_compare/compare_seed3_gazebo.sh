@@ -4,7 +4,7 @@
 # (merge_gazebo_results.py combines them). The script resumes from OUTDIR if it is stopped and restarted.
 #
 # Run from WSL:
-#   wsl -d Ubuntu-24.04 -- bash /mnt/c/dev/DQN-search-and-triage/aas_compare/compare_seed3_gazebo.sh
+#   wsl -d Ubuntu-24.04 -- bash /mnt/c/<path-to>/DQN-search-and-triage/aas_compare/compare_seed3_gazebo.sh
 set -uo pipefail   # not -e: a single failed run must not kill the whole job
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

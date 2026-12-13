@@ -21,7 +21,7 @@ import time
 
 import numpy as np
 
-START_HERE = os.path.expanduser("~/dev/aerial-autonomy-stack/start_here")
+START_HERE = os.path.join(os.path.expanduser(os.environ.get("AAS_REPO", "~/aerial-autonomy-stack")), "start_here")
 MODEL = os.path.expanduser("~/models/h256_triage_action_stage3.pth")
 
 LINE_RE = re.compile(r"id=(\d+) triaged=(\d+) cov=([\d.]+).*?left=(-?[\d.]+)s")

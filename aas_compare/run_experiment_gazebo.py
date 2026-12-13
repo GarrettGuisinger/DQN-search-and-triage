@@ -32,7 +32,7 @@ import time
 
 import numpy as np
 
-REPO = os.path.expanduser("~/dev/aerial-autonomy-stack")
+REPO = os.path.expanduser(os.environ.get("AAS_REPO", "~/aerial-autonomy-stack"))   # AAS fork clone; override with AAS_REPO
 START_HERE = os.path.join(REPO, "start_here")
 MODEL = os.path.expanduser("~/models/h256_triage_action_stage3.pth")   # default; override with --model
 CONTAINER_NAMES = ["simulation-container-inst0", "aircraft-container-inst0_1"]
@@ -228,13 +228,18 @@ def main():
     ap.add_argument("--tile", type=int, default=6)
     ap.add_argument("--time", type=float, default=500.0)
     ap.add_argument("--deadline-hours", type=float, default=9.0)
-    ap.add_argument("--per-run-cap-s", type=int, default=4200, help="hard kill a single run after this many seconds")
+    ap.add_argument("--per-run-cap-s", type=int, default=None,
+                    help="hard kill a single run after this many seconds (default 4200, or 12600 with --gui)")
+    ap.add_argument("--gui", action="store_true",
+                    help="open the Gazebo / QGC / rviz windows for every run (much slower on WSL2; for watching, not for the full grid)")
     ap.add_argument("--model", default=MODEL, help="DQN checkpoint (.pth) to fly")
     ap.add_argument("--algs", nargs="+", default=["bastar", "dqn"], choices=["bastar", "dqn"],
                     help="controllers to run on every layout (e.g. just `dqn` to reuse an earlier BA* grid)")
     ap.add_argument("--label", default=None, help="name of the DQN model in the summary (default: the model file name)")
     a = ap.parse_args()
     a.model = os.path.expanduser(a.model)
+    if a.per_run_cap_s is None:
+        a.per_run_cap_s = 12600 if a.gui else 4200
     if not os.path.exists(a.model):
         sys.exit(f"model not found: {a.model}")
     label = a.label or os.path.splitext(os.path.basename(a.model))[0]
@@ -278,6 +283,8 @@ def main():
                     else:
                         cmd = [sys.executable, "bastar_run.py", "--tile", str(a.tile), "--time", str(a.time),
                                "--seed", str(seed), "--takeoff-wait", "150", "--no-lidar"]
+                    if a.gui:
+                        cmd.append("--gui")
                     logfile = os.path.join(raw_dir, f"{tag}.log")
                     out, dt, timed_out = run_one_gazebo(cmd, logfile, a.per_run_cap_s, progress_log)
                     times, cov, ident, triaged, n_people = parse_run(out, a.time)
