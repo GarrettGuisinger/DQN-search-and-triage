@@ -1,0 +1,2 @@
+# Shell scripts run inside WSL from the Windows checkout: keep LF line endings on every platform
+*.sh text eol=lf

@@ -4,6 +4,7 @@
 
 # Keep the .gitignore itself
 !.gitignore
+!.gitattributes
 
 # Keep these files
 !stage1.pth
