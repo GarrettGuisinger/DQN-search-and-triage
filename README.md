@@ -1,42 +1,33 @@
-# DQN-search-and-triage
-UAV Search and Triage System utilizing a Deep Q Network to optimize search patterns.
+### 1. Environment setup
 
-# 11/8/2026
-Best run is h256x_stage3.pth, parameters are 
+• 2D: install Python 3.14 and the packages in requirements.txt (python -m pip install -r
+requirements.txt), then open training.ipynb.
+• 3D: requires Windows with an NVIDIA GPU. Follow steps 1–9 of docs/sim_wsl_setup.md,
+which set up WSL2, Docker, the fork above, its simulation images, the Python environment, and
+the seed 1 checkpoint.
 
-REWARDS = RewardConfig(identify=25, confidence_gain=5, new_cell=0.50, triage_step=0.3,
-                       triage_complete=20, all_triaged_bonus=30, revisit_penalty=0.15,
-                       no_new_cell_penalty=0.15, outside_penalty=2.5, collision=1000, time_step=0.01,
-                       dwell_penalty=5, dwell_grace=6, dwell_max=30, visit_penalty=2, visit_shape="linear", visit_max=10.0)
+### 2. Training 
 
-old = torch.load("h256_stage3_best.pth", map_location=device, weights_only=True)
-init = QNetwork(STATE_DIM, ACTION_DIM, hidden_dim=HIDDEN).to(device)
-sd = init.state_dict()
-for k, v in old.items():
-    if k == "net.0.weight":
-        sd[k] = torch.cat([v, torch.zeros(v.shape[0], STATE_DIM - v.shape[1], device=v.device)], dim=1)
-    else:
-        sd[k] = v
-init.load_state_dict(sd)
+In training.ipynb, run the environment cell (cell 0) and the setup and DQN cells
+(cells 2–9), then the training cell (cell 10), which trains the three stages of Table 2 in sequence
+and saves one checkpoint per stage. For seed 1, the three train_dqn calls use seed=1_000_000,
+1_004_000, and 1_044_000, with checkpoint names ending in _seed1.pth. One seed takes around
+16 hours on a CPU. The evaluated seed 1 checkpoint, h256_triage_action_stage3.pth, came
+from the longer pipeline described in Section 3 and is included, so training can be skipped.
 
-# ---- stage 3 continued: walls, SKIP 3, with explore features ----
-net3x, ret3x, loss3x = train_dqn(num_episodes=100000, walls=True, skip=3, init_net=init,
-                                 epsilon_start=0.5, epsilon_decay_steps=5_250_000,
-                                 save_path="h256x_stage3.pth")
+### 3. 2D evaluation
 
-# 11/9/2026
-Added anti collision "shield" feature + turn limiter which runs during training and evaluation. Best model is h256_lidar_stage3.pth. with parameters: 
+Run cells 0 and 2–10 in the same kernel, skipping the train_dqn calls at
+the end of cell 10, then run cell 17. With CMP_MODEL_PATH = "h256_triage_action_stage3.pth"
+(seed 1), it runs the DQN and BA∗ (tile sizes 1–9 m) on 1,000 test layouts per map size for 1,500 s,
+prints the values in Tables 4 and 5, and draws Figure 3. It runs in parallel and took about 16 minutes
+on 31 worker processes.
 
-REWARDS = RewardConfig(identify=25, confidence_gain=5, new_cell=0.5, triage_step=0.3,
-                       triage_complete=20, all_triaged_bonus=30, revisit_penalty=0.15,
-                       no_new_cell_penalty=0.15, outside_penalty=2.5, collision=250, time_step=0.01,
-                       dwell_penalty=5, dwell_grace=6, dwell_max=30, visit_penalty=2, visit_shape="linear", visit_max=10.0)
+### 4. 3D evaluation
 
-# ---- continue from your best model (already 288 inputs), with the lidar shield on ----
-init = QNetwork(STATE_DIM, ACTION_DIM, hidden_dim=HIDDEN).to(device)
-init.load_state_dict(torch.load("h256x_stage3.pth", map_location=device))
-
-net_s, ret_s, loss_s = train_dqn(num_episodes=80000, walls=True, skip=3, init_net=init,
-                                 epsilon_start=0.45, epsilon_decay_steps=7_000_000,
-                                 save_path="h256_lidar_stage3.pth")
-
+Follow steps 10 and 11 of docs/sim_wsl_setup.md. Step 10 is a test
+that generates one world and flies seed 1 on it with the Gazebo GUI open; step 11 runs
+aas_compare/compare_sizes_gazebo.sh, which flies seed 1 and BA∗ (tile size 6 m) on the 30
+worlds for 500 s each. The full evaluation takes about 20 hours. Our raw logs and per-second results
+are in aas_compare/gazebo_results/, so the 3D table and Figure 4 can be regenerated without
+rerunning Gazebo.
